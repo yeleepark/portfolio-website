@@ -1,4 +1,10 @@
 import type { Metadata } from "next";
+import "@fontsource-variable/hanken-grotesk";
+import "@fontsource-variable/noto-sans-kr";
+import "@fontsource/ibm-plex-sans-kr/400.css";
+import "@fontsource/ibm-plex-sans-kr/500.css";
+import "@fontsource/dm-mono/400.css";
+import "@fontsource/dm-mono/500.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
