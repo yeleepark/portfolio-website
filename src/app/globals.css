@@ -174,23 +174,57 @@
     background: currentColor;
   }
 
-  /* Theme toggle label: show the theme you would switch to. */
-  .theme-label--to-light {
-    display: none;
+  /* Light/dark switch: square track, knob slides right in dark. */
+  .switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 0;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .switch-track {
+    position: relative;
+    width: 30px;
+    height: 14px;
+    border: 1px solid var(--ink);
+  }
+  .switch-knob {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 8px;
+    height: 8px;
+    background: var(--ink);
+    transition: transform 0.2s ease;
+  }
+  .switch:hover .switch-track {
+    border-color: var(--terra);
+  }
+  .switch:hover .switch-knob {
+    background: var(--terra);
+  }
+  .switch:focus-visible {
+    outline: 1px solid var(--terra);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .switch-knob {
+      transition: none;
+    }
   }
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .theme-label--to-dark {
-    display: none;
-  }
-  :root:not([data-theme="light"]) .theme-label--to-light {
-    display: inline;
+  :root:not([data-theme="light"]) .switch-knob {
+    transform: translateX(16px);
   }
 }
-:root[data-theme="dark"] .theme-label--to-dark {
-  display: none;
+:root[data-theme="dark"] .switch-knob {
+  transform: translateX(16px);
 }
-:root[data-theme="dark"] .theme-label--to-light {
-  display: inline;
+:root[data-theme="light"] .switch-knob {
+  transform: none;
 }
