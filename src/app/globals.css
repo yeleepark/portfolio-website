@@ -65,6 +65,14 @@
   html {
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
+    /* Full-page sections: a gentle snap everywhere, a firm one on big screens. */
+    scroll-snap-type: y proximity;
+  }
+
+  @media (min-width: 1001px) and (min-height: 640px) {
+    html {
+      scroll-snap-type: y mandatory;
+    }
   }
 
   body {
