@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 박서윤 포트폴리오
 
-## Getting Started
+Frontend Developer portfolio. One full-screen hero for now: the headline loses
+its word "불편함" to blur until you point at it, with a short code snippet below.
 
-First, run the development server:
+Next.js (App Router) · React · TypeScript · Tailwind CSS v4 · Motion
+
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build && npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Edit the content
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Everything you would want to change is in [`src/content/site.ts`](src/content/site.ts):
+the header mark, role, name, headline, nav links, location and stack.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+**Experience counter.** Set `facts.careerStart` to your first working day
+(`"YYYY-MM-DD"`). The page then shows `N년 N개월 N일차`, counting that day as
+day 1. Until it is set, the placeholder `N년 N개월 N일차` is shown.
 
-## Learn More
+## Design
 
-To learn more about Next.js, take a look at the following resources:
+- Palette and themes: CSS variables in [`src/app/globals.css`](src/app/globals.css),
+  mapped into Tailwind (`bg-bg`, `text-ink`, `text-muted`, `border-line`,
+  `text-terra`, `text-accent`, `text-sage`). Dark mode follows the system and
+  can be toggled; the choice is saved in `localStorage` and applied before
+  first paint.
+- Fonts are self-hosted through Fontsource, so builds make no font requests:
+  Hanken Grotesk + Noto Sans KR (display), IBM Plex Sans KR (body), DM Mono (labels).
+- Layout: a 12-column grid. At 1001px and wider the facts sit at the bottom
+  right, on the same row as the code block. Below that everything stacks and the
+  nav collapses into a menu.
+- Pages are full-screen sections with scroll snapping (mandatory above 1000px
+  wide and 640px tall, proximity otherwise).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+src/
+  app/            layout (fonts, theme init), page, global styles
+  components/     Header, MobileMenu, ThemeToggle, Hero, CodeBlock, Facts, Reveal
+  content/site.ts copy and links
+  lib/experience.ts  N년 N개월 N일차 formatter
+```
 
-## Deploy on Vercel
+## Deploy
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Import the repository in Vercel; no configuration is needed.
