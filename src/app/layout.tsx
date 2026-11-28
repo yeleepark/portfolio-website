@@ -10,8 +10,12 @@ import "@fontsource/dm-mono/400.css";
 import "@fontsource/dm-mono/500.css";
 import "./globals.css";
 
-/** GA4 measurement ID ("G-XXXXXXXXXX"). Unset means Google Analytics is not loaded. */
-const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
+/**
+ * GA4 measurement ID. It is public (it ships in the page source), so it lives
+ * here as the default; NEXT_PUBLIC_GA_ID overrides it, and an empty value
+ * turns Google Analytics off.
+ */
+const GA_ID = process.env.NEXT_PUBLIC_GA_ID ?? "G-B8X59N780X";
 
 export const metadata: Metadata = {
   title: "박서윤 포트폴리오",
