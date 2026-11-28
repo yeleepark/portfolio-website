@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useId, useRef, useState } from "react";
-import { site } from "@/content/site";
+import { navLinks, site } from "@/content/site";
 
 const ease = [0.2, 0.7, 0.2, 1] as const;
 
@@ -69,7 +69,7 @@ export function MobileMenu() {
             </div>
 
             <ul className="m-auto mx-0 w-full list-none p-0">
-              {site.nav.map((item, i) => (
+              {navLinks.map((item, i) => (
                 <li key={item.href} className="overflow-hidden border-b border-line">
                   <motion.a
                     href={item.href}
