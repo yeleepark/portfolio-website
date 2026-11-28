@@ -174,31 +174,46 @@
     background: currentColor;
   }
 
-  /* Light/dark switch: square track, knob slides right in dark. */
+  /* Light/dark switch: square track with sun and moon slots; the knob sits
+     on the active one and the active icon is drawn in the page colour. */
   .switch {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
     padding: 4px 0;
-    font-family: var(--font-mono);
-    font-size: 12px;
     color: var(--muted);
     line-height: 1.6;
   }
   .switch-track {
     position: relative;
-    width: 30px;
-    height: 14px;
+    display: block;
+    width: 42px;
+    height: 20px;
     border: 1px solid var(--ink);
   }
   .switch-knob {
     position: absolute;
-    top: 2px;
-    left: 2px;
-    width: 8px;
-    height: 8px;
+    top: 1px;
+    left: 1px;
+    width: 16px;
+    height: 16px;
     background: var(--ink);
     transition: transform 0.2s ease;
+  }
+  .switch-icon {
+    position: absolute;
+    top: 1px;
+    width: 16px;
+    height: 16px;
+    padding: 3px;
+    color: var(--muted);
+    transition: color 0.2s ease;
+  }
+  .switch-icon--sun {
+    left: 1px;
+    color: var(--bg);
+  }
+  .switch-icon--moon {
+    left: 23px;
   }
   .switch:hover .switch-track {
     border-color: var(--terra);
@@ -211,7 +226,8 @@
     outline-offset: 3px;
   }
   @media (prefers-reduced-motion: reduce) {
-    .switch-knob {
+    .switch-knob,
+    .switch-icon {
       transition: none;
     }
   }
@@ -219,12 +235,30 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .switch-knob {
-    transform: translateX(16px);
+    transform: translateX(22px);
+  }
+  :root:not([data-theme="light"]) .switch-icon--sun {
+    color: var(--muted);
+  }
+  :root:not([data-theme="light"]) .switch-icon--moon {
+    color: var(--bg);
   }
 }
 :root[data-theme="dark"] .switch-knob {
-  transform: translateX(16px);
+  transform: translateX(22px);
+}
+:root[data-theme="dark"] .switch-icon--sun {
+  color: var(--muted);
+}
+:root[data-theme="dark"] .switch-icon--moon {
+  color: var(--bg);
 }
 :root[data-theme="light"] .switch-knob {
   transform: none;
+}
+:root[data-theme="light"] .switch-icon--sun {
+  color: var(--bg);
+}
+:root[data-theme="light"] .switch-icon--moon {
+  color: var(--muted);
 }
