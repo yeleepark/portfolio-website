@@ -128,6 +128,42 @@
     transform: scaleX(1);
   }
 
+  /* The blurred word: hidden until you point at it. */
+  .pain {
+    display: inline-block;
+    cursor: help;
+    filter: blur(0.13em);
+    opacity: 0.3;
+    text-decoration: underline wavy transparent;
+    text-decoration-thickness: 0.04em;
+    text-underline-offset: 0.13em;
+    transition:
+      filter 0.7s ease,
+      opacity 0.7s ease,
+      text-decoration-color 0.5s;
+  }
+  .pain:hover,
+  .pain:focus-visible {
+    filter: blur(0);
+    opacity: 1;
+    text-decoration-color: var(--terra);
+    transition-duration: 0.18s;
+  }
+
+  /* The answer: accent colour with a rule drawn under it. */
+  .make {
+    position: relative;
+    display: inline-block;
+    color: var(--accent);
+  }
+  .make::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -0.04em 0;
+    height: 0.045em;
+    background: currentColor;
+  }
+
   /* Theme toggle label: show the theme you would switch to. */
   .theme-label--to-light {
     display: none;
