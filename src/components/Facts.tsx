@@ -15,7 +15,7 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
   );
 }
 
-export function Facts({ className = "" }: { className?: string }) {
+export function Facts() {
   const start = site.facts.careerStart;
   // The counter depends on today's date, so it is filled in after mount
   // instead of being baked into the prerendered HTML.
@@ -28,7 +28,7 @@ export function Facts({ className = "" }: { className?: string }) {
   }, [start]);
 
   return (
-    <dl className={`m-0 w-full max-w-[340px] border-t border-line min-[1001px]:w-[clamp(200px,17vw,232px)] ${className}`}>
+    <dl className="m-0 w-full max-w-[340px] border-t border-line min-[1001px]:w-[clamp(200px,17vw,232px)]">
       <Row label="Based in">{site.facts.basedIn}</Row>
       <Row label="Experience">
         {start ? (

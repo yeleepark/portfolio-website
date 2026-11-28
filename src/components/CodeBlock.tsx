@@ -5,9 +5,9 @@ const line = "block min-h-[1.75em] whitespace-pre-wrap";
  * assistive tech as a single labelled image. The blurred word reuses .pain,
  * so it reveals on hover and on keyboard focus like the headline does.
  */
-export function CodeBlock({ className = "" }: { className?: string }) {
+export function CodeBlock() {
   return (
-    <div className={className}>
+    <div>
       <span className="mb-2.5 block font-mono text-[11px] text-muted">hero.tsx</span>
       <div
         role="img"
