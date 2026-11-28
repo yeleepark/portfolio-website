@@ -158,6 +158,74 @@
     opacity: 1;
     text-decoration-color: var(--terra);
     transition-duration: 0.18s;
+    animation: none;
+  }
+
+  /* Invitation: the word clears once, briefly, after the entrance, and a small
+     mono note above it says what to do. Both go away once it is revealed. */
+  .pain {
+    animation: pain-peek 1.3s ease 1.6s 1 both;
+  }
+  @keyframes pain-peek {
+    0%,
+    100% {
+      filter: blur(0.13em);
+      opacity: 0.3;
+    }
+    35%,
+    65% {
+      filter: blur(0.02em);
+      opacity: 0.85;
+    }
+  }
+  .pain-wrap {
+    position: relative;
+    display: inline-block;
+  }
+  .pain-hint {
+    position: absolute;
+    left: 0;
+    bottom: calc(100% - 0.12em);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 1;
+    white-space: nowrap;
+    color: var(--terra);
+    pointer-events: none;
+    transition: opacity 0.18s;
+  }
+  .pain-hint::before {
+    content: "";
+    width: 14px;
+    height: 1px;
+    background: currentColor;
+  }
+  .pain-hint-touch {
+    display: none;
+  }
+  .pain-wrap:hover .pain-hint,
+  .pain-wrap:focus-within .pain-hint {
+    opacity: 0;
+  }
+  @media (hover: none) {
+    .pain-hint-hover {
+      display: none;
+    }
+    .pain-hint-touch {
+      display: inline;
+    }
+    .pain:focus {
+      filter: blur(0);
+      opacity: 1;
+      text-decoration-color: var(--terra);
+      transition-duration: 0.18s;
+      animation: none;
+    }
   }
 
   /* The answer: accent colour with a rule drawn under it. */
