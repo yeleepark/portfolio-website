@@ -1,4 +1,5 @@
 import { site } from "@/content/site";
+import { CodeBlock } from "./CodeBlock";
 import { Facts } from "./Facts";
 
 /**
@@ -31,6 +32,8 @@ export function Hero() {
           <span className="make">{headline.make}</span>
         </span>
       </h1>
+
+      <CodeBlock className="col-span-full mt-[clamp(24px,4.4vh,48px)] min-[1001px]:col-[1/9] min-[1001px]:row-start-3 min-[1001px]:max-w-[640px]" />
 
       <Facts className="col-span-full mt-[clamp(28px,5vh,44px)] min-[1001px]:col-[10/13] min-[1001px]:row-start-3 min-[1001px]:mt-0 min-[1001px]:self-end min-[1001px]:justify-self-end" />
     </main>
