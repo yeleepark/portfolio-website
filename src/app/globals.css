@@ -65,14 +65,6 @@
   html {
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
-    /* Full-page sections: a gentle snap everywhere, a firm one on big screens. */
-    scroll-snap-type: y proximity;
-  }
-
-  @media (min-width: 1001px) and (min-height: 640px) {
-    html {
-      scroll-snap-type: y mandatory;
-    }
   }
 
   body {
@@ -134,7 +126,8 @@
     transform-origin: left;
     transition: transform 0.35s cubic-bezier(0.3, 0.7, 0.2, 1);
   }
-  .navlink:hover::after {
+  .navlink:hover::after,
+  .navlink[aria-current="page"]::after {
     transform: scaleX(1);
   }
 

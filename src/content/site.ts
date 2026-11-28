@@ -13,14 +13,14 @@ export const site = {
   },
 
   /**
-   * Menu entries. Only entries with ready: true are shown, so a section can
-   * be listed here before it exists and appear once its flag is flipped.
+   * Menu entries, one page each. Only entries with ready: true are shown, so a
+   * page can be listed here before it exists and appear once its flag is flipped.
    */
   nav: [
-    { label: "About", href: "#about", ready: false },
-    { label: "Experience", href: "#experience", ready: false },
-    { label: "Contact", href: "#contact", ready: false },
-    { label: "Side Project", href: "#side-project", ready: true },
+    { label: "About", href: "/about", ready: false },
+    { label: "Experience", href: "/experience", ready: false },
+    { label: "Contact", href: "/contact", ready: false },
+    { label: "Side Project", href: "/side-project", ready: true },
   ],
 
   sideProjects: [

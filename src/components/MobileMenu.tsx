@@ -1,13 +1,17 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { navLinks, site } from "@/content/site";
 
+const MotionLink = motion.create(Link);
 const ease = [0.2, 0.7, 0.2, 1] as const;
 
 export function MobileMenu() {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
   const panelId = useId();
   const openRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -71,8 +75,9 @@ export function MobileMenu() {
             <ul className="m-auto mx-0 w-full list-none p-0">
               {navLinks.map((item, i) => (
                 <li key={item.href} className="overflow-hidden border-b border-line">
-                  <motion.a
+                  <MotionLink
                     href={item.href}
+                    aria-current={pathname === item.href ? "page" : undefined}
                     onClick={() => setOpen(false)}
                     className="block py-[18px] font-display text-[clamp(32px,10vw,48px)] font-bold tracking-[-0.04em] no-underline"
                     initial={{ y: "100%" }}
@@ -80,7 +85,7 @@ export function MobileMenu() {
                     transition={{ duration: 0.6, ease, delay: 0.05 * i }}
                   >
                     {item.label}
-                  </motion.a>
+                  </MotionLink>
                 </li>
               ))}
             </ul>

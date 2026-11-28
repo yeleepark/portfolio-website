@@ -2,12 +2,12 @@ import { site } from "@/content/site";
 import { Reveal } from "./Reveal";
 
 /**
- * Full-screen list of side projects. Each row is one link: the name is the
+ * The Side Project page. Each row is one link: the name is the
  * anchor and stretches over the whole row, so the row hovers as a unit.
  */
 export function SideProjects() {
   return (
-    <section
+    <main
       id="side-project"
       aria-labelledby="side-project-title"
       className="flex flex-1 flex-col justify-center py-[clamp(40px,8vh,96px)]"
@@ -70,6 +70,6 @@ export function SideProjects() {
           </li>
         ))}
       </ol>
-    </section>
+    </main>
   );
 }
