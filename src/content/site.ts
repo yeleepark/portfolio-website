@@ -27,5 +27,9 @@ export const site = {
     careerStart: "2021-01-04" as string | null,
   },
 
-  next: "Next — Selected Projects",
+  /** Footer links. A link with a null url is not rendered. */
+  links: {
+    github: "https://github.com/yeleepark",
+    linkedin: null as string | null,
+  },
 } as const;
