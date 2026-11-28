@@ -13,9 +13,15 @@ export const metadata: Metadata = {
     "Frontend Developer Seoyoon Park. 불편함을 발견하면, 일단 만듭니다.",
 };
 
+// Runs before first paint so a saved theme never flashes the other one.
+const themeInit = `try{var t=localStorage.getItem("portfolio-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="ko" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInit }} />
+      </head>
       <body>{children}</body>
     </html>
   );
