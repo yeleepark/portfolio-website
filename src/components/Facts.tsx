@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { site } from "@/content/site";
 import { formatExperience } from "@/lib/experience";
 
-const PLACEHOLDER = "N년 N개월 N일차";
+const PLACEHOLDER = "N년 N개월 N일차 (만 N년차)";
 
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (

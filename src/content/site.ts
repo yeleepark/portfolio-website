@@ -24,7 +24,7 @@ export const site = {
      * First working day, as "YYYY-MM-DD". While this is null the page shows
      * the "N년 N개월 N일차" placeholder.
      */
-    careerStart: null as string | null,
+    careerStart: "2021-01-04" as string | null,
   },
 
   next: "Next — Selected Projects",
