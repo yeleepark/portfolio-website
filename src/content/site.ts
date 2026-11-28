@@ -3,6 +3,8 @@ export const site = {
   mark: "박서윤 포트폴리오",
   role: "Frontend Developer",
   name: "Seoyoon Park",
+  /** Copyright year (year of first publication). */
+  year: 2026,
 
   headline: {
     pain: "불편함",

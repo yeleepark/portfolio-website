@@ -14,7 +14,7 @@ export default function Home() {
       <Hero />
       <footer className="flex items-baseline justify-between gap-4 border-t border-line pb-[18px] pt-3.5 font-mono text-[11px] text-muted">
         <small className="text-[11px]">
-          © {new Date().getFullYear()} {site.name}
+          © {site.year} {site.name}
         </small>
         <ul className="m-0 flex list-none gap-5 p-0">
           {footerLinks.map(({ label, href }) => (
