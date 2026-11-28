@@ -50,3 +50,11 @@ src/
 ## Deploy
 
 Import the repository in Vercel; no configuration is needed.
+
+## Analytics
+
+- **Vercel Web Analytics and Speed Insights** are in `layout.tsx`. Turn each on
+  once in the Vercel dashboard (project → Analytics / Speed Insights).
+- **Google Analytics 4** loads only when `NEXT_PUBLIC_GA_ID` is set to the
+  measurement ID (`G-XXXXXXXXXX`). Locally, copy `.env.example` to `.env.local`;
+  on Vercel, add it under Settings → Environment Variables and redeploy.
