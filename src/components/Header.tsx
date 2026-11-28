@@ -1,4 +1,5 @@
 import { site } from "@/content/site";
+import { MobileMenu } from "./MobileMenu";
 import { ThemeToggle } from "./ThemeToggle";
 
 export function Header() {
@@ -21,6 +22,7 @@ export function Header() {
           <li aria-hidden="true" className="h-3 w-px bg-line" />
         </ul>
         <ThemeToggle />
+        <MobileMenu />
       </nav>
     </header>
   );
