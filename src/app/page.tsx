@@ -1,3 +1,4 @@
+import { Copyright } from "@/components/Copyright";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { site } from "@/content/site";
@@ -13,9 +14,7 @@ export default function Home() {
       <Header />
       <Hero />
       <footer className="flex items-baseline justify-between gap-4 border-t border-line pb-[18px] pt-3.5 font-mono text-[11px] text-muted">
-        <small className="text-[11px]">
-          © {site.year} {site.name}
-        </small>
+        <Copyright />
         <ul className="m-0 flex list-none gap-5 p-0">
           {footerLinks.map(({ label, href }) => (
             <li key={label}>

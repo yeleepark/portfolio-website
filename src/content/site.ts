@@ -3,7 +3,7 @@ export const site = {
   mark: "박서윤 포트폴리오",
   role: "Frontend Developer",
   name: "Seoyoon Park",
-  /** Copyright year (year of first publication). */
+  /** Fallback copyright year for the prerendered HTML; the page shows the current year. */
   year: 2026,
 
   headline: {
