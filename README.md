@@ -19,8 +19,8 @@ Everything you would want to change is in [`src/content/site.ts`](src/content/si
 the header mark, role, name, headline, nav links, location and stack.
 
 **Experience counter.** Set `facts.careerStart` to your first working day
-(`"YYYY-MM-DD"`). The page then shows `N년 N개월 N일차 (만 N년차)`, counting that day as
-day 1. Until it is set, the placeholder `N년 N개월 N일차 (만 N년차)` is shown.
+(`"YYYY-MM-DD"`). The page then shows `N년 N개월 N일차 (N년차)`, counting that day as
+day 1. Until it is set, the placeholder `N년 N개월 N일차 (N년차)` is shown.
 
 ## Design
 
@@ -44,7 +44,7 @@ src/
   app/            layout (fonts, theme init), page, global styles
   components/     Header, MobileMenu, ThemeToggle, Hero, CodeBlock, Facts, Reveal
   content/site.ts copy and links
-  lib/experience.ts  N년 N개월 N일차 (만 N년차) formatter
+  lib/experience.ts  N년 N개월 N일차 (N년차) formatter
 ```
 
 ## Deploy

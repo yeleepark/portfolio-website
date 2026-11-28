@@ -46,7 +46,7 @@ export function Hero() {
 
       <Reveal
         delay={0.3}
-        className="col-span-full mt-[clamp(28px,5vh,44px)] min-[1001px]:col-[10/13] min-[1001px]:row-start-3 min-[1001px]:mt-0 min-[1001px]:self-end min-[1001px]:justify-self-end"
+        className="col-span-full mt-[clamp(28px,5vh,44px)] min-[1001px]:col-[9/13] min-[1001px]:row-start-3 min-[1001px]:mt-0 min-[1001px]:self-end min-[1001px]:justify-self-end"
       >
         <Facts />
       </Reveal>
