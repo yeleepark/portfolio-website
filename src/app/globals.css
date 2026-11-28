@@ -113,6 +113,8 @@
   /* Header links and buttons: a hairline that draws in on hover. */
   .navlink {
     position: relative;
+    display: inline-block;
+    line-height: 1.6;
     padding: 4px 0;
     font-family: var(--font-mono);
     font-size: 12px;
