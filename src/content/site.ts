@@ -20,7 +20,26 @@ export const site = {
     { label: "About", href: "#about", ready: false },
     { label: "Experience", href: "#experience", ready: false },
     { label: "Contact", href: "#contact", ready: false },
-    { label: "Projects", href: "#projects", ready: false },
+    { label: "Side Project", href: "#side-project", ready: true },
+  ],
+
+  sideProjects: [
+    {
+      name: "메가밥스",
+      url: "https://megabobs.vercel.app",
+      summary:
+        "구내식당 메뉴를 종이로만 볼 수 있어서, 식당에 가야만 오늘 메뉴를 알 수 있었습니다. 주간 식단, 코스별 메뉴, 포장 메뉴, 실시간 운영 상태를 한 화면에서 볼 수 있는 점심 메뉴판으로 만들어 사내에 공유했고, 버전별 업데이트와 공지를 직접 운영했습니다.",
+      metric: "6개월간 누적 방문자 약 2,100명 · 9월 월 활성 사용자 820명 (Google Analytics, 2026.04–09)",
+      stack: ["Next.js", "React", "Vercel"],
+    },
+    {
+      name: "Oddkit",
+      url: "https://oddkit.tools",
+      summary:
+        "개발·QA 중에 더미 이미지, 이미지 변환, JSON 정리처럼 반복되는 작업마다 검색해서 쓰던 불편을 없애려고 만든 도구 모음입니다. 10가지 도구를 브라우저에서 바로 쓸 수 있고, 파일은 서버로 올라가지 않습니다.",
+      metric: null as string | null,
+      stack: ["Next.js", "TypeScript"],
+    },
   ],
 
   facts: {
