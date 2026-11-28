@@ -32,6 +32,6 @@ export const site = {
   /** Footer links. A link with a null url is not rendered. */
   links: {
     github: "https://github.com/yeleepark",
-    linkedin: null as string | null,
+    linkedin: "https://www.linkedin.com/in/yeleepark/" as string | null,
   },
 } as const;
