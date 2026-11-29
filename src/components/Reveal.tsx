@@ -1,36 +1,30 @@
-"use client";
-
-import { motion, useReducedMotion } from "motion/react";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 type Tag = "div" | "p" | "span";
 
-/** Fades an element up into place on load (or when scrolled into view). Skipped when reduced motion is on. */
+/**
+ * Fades an element up into place on load, or as it scrolls into view where the
+ * browser supports that. It is CSS only (.reveal in globals.css), so the content
+ * does not wait for any script, and it is skipped when reduced motion is on.
+ */
 export function Reveal({
-  as = "div",
+  as: Component = "div",
   delay = 0,
   inView = false,
-  className,
+  className = "",
   children,
 }: {
   as?: Tag;
   delay?: number;
-  /** Animate when scrolled into view instead of on load. */
+  /** For content further down the page: animate when scrolled into view. */
   inView?: boolean;
   className?: string;
   children: ReactNode;
 }) {
-  const reduce = useReducedMotion();
-  const Component = motion[as];
-
   return (
     <Component
-      className={className}
-      initial={reduce ? false : { opacity: 0, y: 14 }}
-      {...(inView
-        ? { whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: 0.3 } }
-        : { animate: { opacity: 1, y: 0 } })}
-      transition={{ duration: 0.9, delay, ease: [0.2, 0.7, 0.2, 1] }}
+      className={`reveal ${inView ? "reveal--scroll" : ""} ${className}`}
+      style={delay ? ({ "--reveal-delay": `${delay}s` } as CSSProperties) : undefined}
     >
       {children}
     </Component>

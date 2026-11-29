@@ -1,7 +1,8 @@
 /**
  * The Experience pages' write-ups. Names, titles and months live in site.ts;
- * this file adds what was done, keyed by the entry's start month.
+ * this file adds what was done, keyed by the job's slug.
  */
+import type { JobSlug } from "./slugs";
 
 export type Project = {
   title: string;
@@ -18,18 +19,15 @@ export type ProjectGroup = {
 };
 
 export type JobDetail = {
-  /** The detail page lives at /experience/[slug]. */
-  slug: string;
   intro: string;
   /** Headline numbers at the top of the detail page. */
   highlights?: readonly { value: string; label: string }[];
   groups: readonly ProjectGroup[];
 };
 
-export const jobDetails: Readonly<Record<string, JobDetail>> = {
+export const jobDetails: Readonly<Record<JobSlug, JobDetail>> = {
   // 바비톡
-  "2025-09": {
-    slug: "babitalk",
+  babitalk: {
     intro:
       "성형·피부 시술 정보와 상담·예약을 잇는 플랫폼에서 일본·영어권·중화권 서비스를 맡고 있습니다.",
     highlights: [{ value: "8개 → 2개", label: "언어 추가 시 수정 파일" }],
@@ -69,8 +67,7 @@ export const jobDetails: Readonly<Record<string, JobDetail>> = {
     ],
   },
   // 메가존클라우드
-  "2021-01": {
-    slug: "megazone-cloud",
+  "megazone-cloud": {
     intro: "B2C 도메인·호스팅 서비스와 B2B SaaS 관리 플랫폼의 프론트엔드를 개발했습니다.",
     highlights: [
       { value: "5초 → 0.5초", label: "메인 페이지 속도" },
@@ -143,5 +140,5 @@ export const jobDetails: Readonly<Record<string, JobDetail>> = {
   },
 };
 
-/** Where an entry's detail page is. */
-export const jobPath = (slug: string) => `/experience/${slug}`;
+/** Where a job's detail page is. */
+export const jobPath = (slug: JobSlug) => `/experience/${slug}`;

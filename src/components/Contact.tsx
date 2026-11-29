@@ -11,7 +11,7 @@ export function Contact() {
       aria-labelledby="contact-title"
       className="flex flex-1 flex-col justify-center py-[clamp(40px,8vh,96px)]"
     >
-      <Reveal inView className="mb-[clamp(20px,4vh,40px)]">
+      <Reveal className="mb-[clamp(20px,4vh,40px)]">
         <h1 id="contact-title" className="m-0 font-mono text-xs font-normal text-muted">
           Contact
         </h1>
@@ -20,7 +20,7 @@ export function Contact() {
       <ul className="m-0 list-none border-t border-line p-0">
         {contactLinks.map(({ label, href, text }, i) => (
           <li key={label} className="border-b border-line">
-            <Reveal inView delay={0.08 * i}>
+            <Reveal delay={0.08 * i}>
               <a
                 href={href}
                 // A mail link opens the mail app, so it stays in this tab.

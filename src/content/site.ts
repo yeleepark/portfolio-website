@@ -1,4 +1,5 @@
 import type { StaticImageData } from "next/image";
+import type { JobSlug, ProjectSlug } from "./slugs";
 import darkMode from "@/assets/megabobs/dark-mode.png";
 import desktopGrid from "@/assets/megabobs/desktop-grid.png";
 import firstVersion from "@/assets/megabobs/first-version.png";
@@ -135,9 +136,13 @@ export type TimelineEntry = {
   events?: { start: string; end: string };
 };
 
+/** A development job. Its slug ties it to the detail page's write-up. */
+export type Job = TimelineEntry & { slug: JobSlug };
+
 /** Development jobs, newest first. */
-const experience: readonly TimelineEntry[] = [
+const experience: readonly Job[] = [
   {
+    slug: "babitalk",
     name: "바비톡",
     role: "Frontend Developer",
     start: "2025-09",
@@ -145,6 +150,7 @@ const experience: readonly TimelineEntry[] = [
     summary: "뷰티·의료 정보 플랫폼의 일본·영어권·중화권 서비스를 개발합니다.",
   },
   {
+    slug: "megazone-cloud",
     name: "메가존클라우드",
     role: "Frontend Developer",
     start: "2021-01",
@@ -316,6 +322,11 @@ export const site = {
     linkedin: "https://www.linkedin.com/in/yeleepark/" as string | null,
   },
 } as const;
+
+/** Fails to compile when a project's slug is missing from slugs.ts. */
+export const listedProjectSlugs: readonly ProjectSlug[] = site.sideProjects.map(
+  (p) => p.slug,
+);
 
 /** Menu entries that are ready to show. */
 export const navLinks = site.nav.filter((item) => item.ready);

@@ -52,7 +52,7 @@ export function About() {
       aria-labelledby="about-title"
       className="flex flex-1 flex-col justify-center py-[clamp(40px,8vh,96px)]"
     >
-      <Reveal inView className="mb-[clamp(20px,4vh,40px)]">
+      <Reveal className="mb-[clamp(20px,4vh,40px)]">
         <p className="m-0 font-mono text-xs text-muted">About</p>
       </Reveal>
 

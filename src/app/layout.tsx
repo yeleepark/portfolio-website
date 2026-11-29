@@ -14,12 +14,18 @@ import { Header } from "@/components/Header";
 import { site } from "@/content/site";
 import { OPEN_GRAPH, SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from "@/lib/seo";
 
+/** Development and Vercel preview builds are not real visits. */
+const isProduction =
+  process.env.NODE_ENV === "production" &&
+  (process.env.VERCEL_ENV ?? "production") === "production";
+
 /**
  * GA4 measurement ID. It is public (it ships in the page source), so it lives
- * here as the default; NEXT_PUBLIC_GA_ID overrides it, and an empty value
- * turns Google Analytics off.
+ * here as the default for production. NEXT_PUBLIC_GA_ID overrides it anywhere,
+ * and an empty value turns Google Analytics off.
  */
-const GA_ID = process.env.NEXT_PUBLIC_GA_ID ?? "G-B8X59N780X";
+const GA_ID =
+  process.env.NEXT_PUBLIC_GA_ID ?? (isProduction ? "G-B8X59N780X" : "");
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

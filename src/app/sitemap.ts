@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { jobDetails, jobPath } from "@/content/career";
+import { jobPath } from "@/content/career";
 import { navLinks, site } from "@/content/site";
 import { absoluteUrl } from "@/lib/seo";
 
@@ -13,7 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     : [];
 
   const jobPaths = navLinks.some((item) => item.href === "/experience")
-    ? Object.values(jobDetails).map((job) => jobPath(job.slug))
+    ? site.experience.map((job) => jobPath(job.slug))
     : [];
 
   return [

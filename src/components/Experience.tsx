@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { jobDetails, jobPath } from "@/content/career";
-import { entryId, formatPeriod, site, type TimelineEntry } from "@/content/site";
+import { entryId, formatPeriod, site, type Job } from "@/content/site";
 import { CareerYear } from "./CareerYear";
 import { Reveal } from "./Reveal";
 import { Tenure } from "./Tenure";
@@ -14,7 +14,7 @@ export function Experience() {
       aria-labelledby="experience-title"
       className="flex flex-1 flex-col justify-center py-[clamp(40px,8vh,96px)]"
     >
-      <Reveal inView className="mb-[clamp(20px,4vh,40px)]">
+      <Reveal className="mb-[clamp(20px,4vh,40px)]">
         <h1 id="experience-title" className="m-0 font-mono text-xs font-normal text-muted">
           Experience
           <span className="ml-3 text-accent">
@@ -32,16 +32,15 @@ export function Experience() {
  * Rows like the Side Project list: the name is the link and stretches over the
  * whole row.
  */
-function JobList({ entries }: { entries: readonly TimelineEntry[] }) {
+function JobList({ entries }: { entries: readonly Job[] }) {
   return (
     <ol className="m-0 list-none border-t border-line p-0">
       {entries.map((entry, i) => {
-        const detail = jobDetails[entry.start];
-        if (!detail) return null;
+        const detail = jobDetails[entry.slug];
 
         return (
           <li key={entryId(entry)} className="border-b border-line">
-            <Reveal inView delay={0.08 * i}>
+            <Reveal delay={0.08 * i}>
               <article className="group relative grid grid-cols-12 items-center gap-x-5 gap-y-3 py-[clamp(24px,4.6vh,44px)]">
                 <p className="col-span-full m-0 flex flex-wrap gap-x-3 font-mono text-[11px] tabular-nums text-muted min-[1001px]:col-[1/4]">
                   <span>{formatPeriod(entry)}</span>
@@ -51,14 +50,14 @@ function JobList({ entries }: { entries: readonly TimelineEntry[] }) {
                 </p>
 
                 <div className="col-span-full min-[1001px]:col-[4/10]">
-                  <h3 className="m-0 font-display text-[clamp(28px,4vw,48px)] font-bold leading-[1.15] tracking-[-0.04em] [word-break:keep-all]">
+                  <h2 className="m-0 font-display text-[clamp(28px,4vw,48px)] font-bold leading-[1.15] tracking-[-0.04em] [word-break:keep-all]">
                     <Link
-                      href={jobPath(detail.slug)}
+                      href={jobPath(entry.slug)}
                       className="text-ink no-underline transition-colors duration-200 after:absolute after:inset-0 group-hover:text-accent focus-visible:text-accent"
                     >
                       {entry.name}
                     </Link>
-                  </h3>
+                  </h2>
                   <p className="mb-0 mt-2 font-mono text-[11px] text-muted">{entry.role}</p>
                   <p className="mb-0 mt-3 text-[15px] leading-[1.7] [word-break:keep-all]">
                     {detail.intro}

@@ -14,7 +14,7 @@ export function SideProjects() {
       aria-labelledby="side-project-title"
       className="flex flex-1 flex-col justify-center py-[clamp(40px,8vh,96px)]"
     >
-      <Reveal inView className="mb-[clamp(20px,4vh,40px)]">
+      <Reveal className="mb-[clamp(20px,4vh,40px)]">
         <h1
           id="side-project-title"
           className="m-0 font-mono text-xs font-normal text-muted"
@@ -26,7 +26,7 @@ export function SideProjects() {
       <ol className="m-0 list-none border-t border-line p-0">
         {sideProjectsByNewest.map((project, i) => (
           <li key={project.slug} className="border-b border-line">
-            <Reveal inView delay={0.08 * i}>
+            <Reveal delay={0.08 * i}>
               <article className="group relative grid grid-cols-12 items-center gap-x-5 gap-y-3 py-[clamp(24px,4.6vh,44px)]">
                 <span className="col-span-full font-mono text-[11px] text-muted min-[1001px]:col-[1/3]">
                   {String(i + 1).padStart(2, "0")}

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { navLinks, site } from "@/content/site";
+import { currentState } from "@/lib/nav";
 
 const MotionLink = motion.create(Link);
 const ease = [0.2, 0.7, 0.2, 1] as const;
@@ -15,6 +16,7 @@ export function MobileMenu() {
   const panelId = useId();
   const openRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!open) return;
@@ -24,6 +26,23 @@ export function MobileMenu() {
 
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(false);
+      if (e.key !== "Tab") return;
+
+      // Keep focus inside the dialog: wrap around at both ends.
+      const panel = panelRef.current;
+      const items = panel?.querySelectorAll<HTMLElement>("a[href], button");
+      if (!panel || !items?.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      const outside = !panel.contains(document.activeElement);
+
+      if (e.shiftKey && (outside || document.activeElement === first)) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (outside || document.activeElement === last)) {
+        e.preventDefault();
+        first.focus();
+      }
     };
     window.addEventListener("keydown", onKey);
 
@@ -50,6 +69,7 @@ export function MobileMenu() {
       <AnimatePresence>
         {open && (
           <motion.div
+            ref={panelRef}
             id={panelId}
             role="dialog"
             aria-modal="true"
@@ -77,7 +97,7 @@ export function MobileMenu() {
                 <li key={item.href} className="overflow-hidden border-b border-line">
                   <MotionLink
                     href={item.href}
-                    aria-current={pathname === item.href ? "page" : undefined}
+                    aria-current={currentState(pathname, item.href)}
                     onClick={() => setOpen(false)}
                     className="block py-[18px] font-display text-[clamp(32px,10vw,48px)] font-bold tracking-[-0.04em] no-underline"
                     initial={{ y: "100%" }}

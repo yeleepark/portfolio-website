@@ -6,8 +6,19 @@ import {
   sideProjectsByNewest,
   site,
   stackLabel,
+  type TimelineEntry,
 } from "@/content/site";
 import { absoluteUrl, SITE_DESCRIPTION } from "@/lib/seo";
+
+/** One line per job or school, with its summary when it has one. */
+const timelineLines = (entries: readonly TimelineEntry[]) =>
+  entries
+    .map((e) =>
+      [`- ${e.name}, ${e.role} (${formatPeriod(e)})`, e.summary]
+        .filter(Boolean)
+        .join(": "),
+    )
+    .join("\n");
 
 /** The site's facts as plain Markdown for AI answer engines. */
 function llmsText(): string {
@@ -49,21 +60,11 @@ function llmsText(): string {
     `${site.about.heading.mark} ${site.about.heading.rest}`,
     ...site.about.paragraphs,
     "## Experience",
-    site.experience
-      .map((e) => `- ${e.name}, ${e.role} (${formatPeriod(e)}): ${e.summary}`)
-      .join("\n"),
+    timelineLines(site.experience),
     "## Other Experience",
-    site.otherExperience
-      .map((e) => `- ${e.name}, ${e.role} (${formatPeriod(e)}): ${e.summary}`)
-      .join("\n"),
+    timelineLines(site.otherExperience),
     "## Education",
-    site.education
-      .map((e) =>
-        [`- ${e.name}, ${e.role} (${formatPeriod(e)})`, e.summary]
-          .filter(Boolean)
-          .join(": "),
-      )
-      .join("\n"),
+    timelineLines(site.education),
     "## Side Project",
     ...projects,
     "## Links",

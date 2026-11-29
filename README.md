@@ -67,6 +67,7 @@ Import the repository in Vercel; no configuration is needed.
 
 - **Vercel Web Analytics and Speed Insights** are in `layout.tsx`. Turn each on
   once in the Vercel dashboard (project → Analytics / Speed Insights).
-- **Google Analytics 4** uses the measurement ID in `layout.tsx` by default.
-  Set `NEXT_PUBLIC_GA_ID` to use another ID, or leave it empty to turn GA off
-  (locally in `.env.local`; on Vercel under Settings → Environment Variables).
+- **Google Analytics 4** uses the measurement ID in `layout.tsx` on production
+  only, not in development or Vercel previews. Set `NEXT_PUBLIC_GA_ID` to use an
+  ID anywhere, or leave it empty to turn GA off (locally in `.env.local`; on
+  Vercel under Settings → Environment Variables).

@@ -124,6 +124,33 @@
     scroll-snap-align: end;
   }
 
+  /* Entrance used by Reveal. Without motion preference, or where the keyframes
+     never run, the content is simply there. */
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal 0.9s cubic-bezier(0.2, 0.7, 0.2, 1)
+        var(--reveal-delay, 0s) both;
+    }
+    @supports (animation-timeline: view()) {
+      .reveal--scroll {
+        animation-duration: auto;
+        animation-delay: 0s;
+        animation-timeline: view();
+        animation-range: entry 0% entry 40%;
+      }
+    }
+  }
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
   /* An entry reached from the About page's timeline lights up briefly. */
   .timeline-entry {
     scroll-margin-top: 24px;
@@ -168,7 +195,7 @@
     transition: transform 0.35s cubic-bezier(0.3, 0.7, 0.2, 1);
   }
   .navlink:hover::after,
-  .navlink[aria-current="page"]::after {
+  .navlink[aria-current]::after {
     transform: scaleX(1);
   }
 

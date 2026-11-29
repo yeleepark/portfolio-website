@@ -7,17 +7,14 @@ import { jobDetails, jobPath } from "@/content/career";
 import { site } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
 
-/** A development job with a write-up, with its dates from site.ts. */
+/** A job from site.ts with its write-up. */
 function findJob(slug: string) {
-  for (const entry of site.experience) {
-    const detail = jobDetails[entry.start];
-    if (detail?.slug === slug) return { entry, detail };
-  }
-  return null;
+  const entry = site.experience.find((job) => job.slug === slug);
+  return entry ? { entry, detail: jobDetails[entry.slug] } : null;
 }
 
 export function generateStaticParams() {
-  return Object.values(jobDetails).map(({ slug }) => ({ slug }));
+  return site.experience.map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({
@@ -29,7 +26,7 @@ export async function generateMetadata({
 
   return {
     title: `${job.entry.name} — Experience`,
-    ...pageMetadata(jobPath(slug)),
+    ...pageMetadata(jobPath(job.entry.slug)),
   };
 }
 
