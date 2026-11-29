@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { ProjectOverview } from "@/components/ProjectOverview";
 import { ProjectStory, ProjectToc } from "@/components/ProjectStory";
 import { formatSince, site } from "@/content/site";
+import { pageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return site.sideProjects.map((p) => ({ slug: p.slug }));
@@ -15,7 +16,12 @@ export async function generateMetadata({
 }: PageProps<"/side-project/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const project = site.sideProjects.find((p) => p.slug === slug);
-  return { title: project ? `${project.name} — Side Project` : "Side Project" };
+  if (!project) return { title: "Side Project" };
+
+  return {
+    title: `${project.name} — Side Project`,
+    ...pageMetadata(`/side-project/${project.slug}`),
+  };
 }
 
 /**
