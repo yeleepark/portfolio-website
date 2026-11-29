@@ -29,6 +29,8 @@ export const metadata: Metadata = {
   robots: { googleBot: { "max-image-preview": "large" } },
   openGraph: OPEN_GRAPH,
   twitter: { card: "summary_large_image" },
+  // Proves ownership to Google Search Console; removing it unverifies the site.
+  verification: { google: "hseXJhpxfr29PlmyWzF6WrbJvyC-awWMlnunWo-pLtQ" },
 };
 
 // Runs before first paint so a saved theme never flashes the other one.
