@@ -1,5 +1,4 @@
 import type { StaticImageData } from "next/image";
-import type { JobSlug, ProjectSlug } from "./slugs";
 import darkMode from "@/assets/megabobs/dark-mode.png";
 import desktopGrid from "@/assets/megabobs/desktop-grid.png";
 import firstVersion from "@/assets/megabobs/first-version.png";
@@ -135,6 +134,9 @@ export type TimelineEntry = {
   /** What the timeline rail calls the two ends, when the list's usual words do not fit. */
   events?: { start: string; end: string };
 };
+
+/** The addresses of the job detail pages; career.ts has a write-up for each. */
+export type JobSlug = "babitalk" | "megazone-cloud";
 
 /** A development job. Its slug ties it to the detail page's write-up. */
 export type Job = TimelineEntry & { slug: JobSlug };
@@ -322,11 +324,6 @@ export const site = {
     linkedin: "https://www.linkedin.com/in/yeleepark/" as string | null,
   },
 } as const;
-
-/** Fails to compile when a project's slug is missing from slugs.ts. */
-export const listedProjectSlugs: readonly ProjectSlug[] = site.sideProjects.map(
-  (p) => p.slug,
-);
 
 /** Menu entries that are ready to show. */
 export const navLinks = site.nav.filter((item) => item.ready);

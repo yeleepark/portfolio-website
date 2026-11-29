@@ -2,7 +2,7 @@
  * The Experience pages' write-ups. Names, titles and months live in site.ts;
  * this file adds what was done, keyed by the job's slug.
  */
-import type { JobSlug } from "./slugs";
+import type { JobSlug } from "./site";
 
 export type Project = {
   title: string;
