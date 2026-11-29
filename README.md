@@ -44,12 +44,23 @@ src/
   app/            layout (fonts, theme init), page, global styles
   components/     Header, MobileMenu, ThemeToggle, Hero, CodeBlock, Facts, Reveal
   content/site.ts copy and links
+  lib/seo.ts      metadata, canonical URLs and JSON-LD
   lib/experience.ts  N년 N개월 N일차 (N년차) formatter
 ```
 
 ## Deploy
 
 Import the repository in Vercel; no configuration is needed.
+
+## SEO and GEO
+
+- Titles, descriptions, canonical URLs and JSON-LD come from
+  [`src/lib/seo.ts`](src/lib/seo.ts), built from `site.ts`.
+- `/sitemap.xml`, `/robots.txt`, `/llms.txt` and the share image are generated;
+  a page whose nav entry is `ready: true` is added to the sitemap and `llms.txt`.
+  Give a new page `pageMetadata("/path")` in its metadata.
+- The origin is the Vercel production domain. Set `NEXT_PUBLIC_SITE_URL` to
+  override it, for example with a custom domain.
 
 ## Analytics
 

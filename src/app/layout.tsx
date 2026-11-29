@@ -11,6 +11,8 @@ import "@fontsource/dm-mono/500.css";
 import "./globals.css";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { site } from "@/content/site";
+import { OPEN_GRAPH, SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from "@/lib/seo";
 
 /**
  * GA4 measurement ID. It is public (it ships in the page source), so it lives
@@ -20,9 +22,13 @@ import { Header } from "@/components/Header";
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID ?? "G-B8X59N780X";
 
 export const metadata: Metadata = {
-  title: { default: "박서윤 포트폴리오", template: "%s — 박서윤 포트폴리오" },
-  description:
-    "Frontend Developer Seoyoon Park. 불편함을 발견하면, 일단 만듭니다.",
+  metadataBase: new URL(SITE_URL),
+  title: { default: SITE_TITLE, template: `%s — ${site.mark}` },
+  description: SITE_DESCRIPTION,
+  authors: [{ name: site.nameKo, url: SITE_URL }],
+  robots: { googleBot: { "max-image-preview": "large" } },
+  openGraph: OPEN_GRAPH,
+  twitter: { card: "summary_large_image" },
 };
 
 // Runs before first paint so a saved theme never flashes the other one.

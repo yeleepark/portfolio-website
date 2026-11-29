@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { site } from "@/content/site";
+import { locationLabel, site, stackLabel } from "@/content/site";
 import { formatExperience } from "@/lib/experience";
 
 const PLACEHOLDER = "N년 N개월 N일차 (N년차)";
@@ -18,7 +18,8 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
 export function Facts() {
   const start = site.facts.careerStart;
   // The counter depends on today's date, so it is filled in after mount
-  // instead of being baked into the prerendered HTML.
+  // instead of being baked into the prerendered HTML. Until then the hidden
+  // text is the start date, so crawlers that skip JS still read a real fact.
   const [experience, setExperience] = useState<string | null>(null);
 
   useEffect(() => {
@@ -29,17 +30,17 @@ export function Facts() {
 
   return (
     <dl className="m-0 w-full max-w-[360px] border-t border-line min-[1001px]:w-[clamp(264px,24vw,300px)]">
-      <Row label="Based in">{site.facts.basedIn}</Row>
+      <Row label="Based in">{locationLabel}</Row>
       <Row label="Experience">
         {start ? (
           <span className={experience ? "opacity-100" : "opacity-0"}>
-            {experience ?? PLACEHOLDER}
+            {experience ?? `${start}부터`}
           </span>
         ) : (
           PLACEHOLDER
         )}
       </Row>
-      <Row label="Stack">{site.facts.stack}</Row>
+      <Row label="Stack">{stackLabel}</Row>
     </dl>
   );
 }

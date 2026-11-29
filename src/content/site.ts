@@ -3,6 +3,7 @@ export const site = {
   mark: "박서윤 포트폴리오",
   role: "Frontend Developer",
   name: "Seoyoon Park",
+  nameKo: "박서윤",
   /** Fallback copyright year for the prerendered HTML; the page shows the current year. */
   year: 2026,
 
@@ -43,8 +44,8 @@ export const site = {
   ],
 
   facts: {
-    basedIn: "Seoul, KR",
-    stack: "React, Next.js",
+    location: { city: "Seoul", country: "KR" },
+    stack: ["React", "Next.js"],
     /**
      * First working day, as "YYYY-MM-DD". While this is null the page shows
      * the "N년 N개월 N일차" placeholder.
@@ -61,3 +62,13 @@ export const site = {
 
 /** Menu entries that are ready to show. */
 export const navLinks = site.nav.filter((item) => item.ready);
+
+/** Footer links that have a url. */
+export const profileLinks = [
+  { label: "GitHub", href: site.links.github },
+  { label: "LinkedIn", href: site.links.linkedin },
+].filter((l): l is { label: string; href: string } => Boolean(l.href));
+
+export const locationLabel = `${site.facts.location.city}, ${site.facts.location.country}`;
+
+export const stackLabel = site.facts.stack.join(", ");
