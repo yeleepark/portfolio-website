@@ -35,3 +35,26 @@ export function formatExperience(start: string, now: Date = new Date()): string 
   const years = Math.floor(months / 12);
   return `${years}년 ${months % 12}개월 ${days}일차 (${careerYear(start, now)}년차)`;
 }
+
+/**
+ * Time at one job as "N년 N개월", from the "YYYY-MM" months it started and ended
+ * (the difference between the two, so 2017-12 to 2019-12 is "2년").
+ */
+export function formatTenure(start: string, end: string): string {
+  const [startYear, startMonth] = start.split("-").map(Number);
+  const [endYear, endMonth] = end.split("-").map(Number);
+  const months = (endYear - startYear) * 12 + (endMonth - startMonth);
+  if (months < 1) return "1개월 미만";
+
+  return [
+    months >= 12 && `${Math.floor(months / 12)}년`,
+    months % 12 > 0 && `${months % 12}개월`,
+  ]
+    .filter(Boolean)
+    .join(" ");
+}
+
+/** A date as "YYYY-MM" in local time. */
+export function toMonth(date: Date): string {
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}`;
+}

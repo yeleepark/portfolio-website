@@ -121,6 +121,71 @@ const megabobsStory: ProjectStory = [
   },
 ];
 
+/** One line of a career or education timeline. Months are "YYYY-MM". */
+export type TimelineEntry = {
+  /** Company or school. */
+  name: string;
+  /** Job title, or major and degree. */
+  role: string;
+  start: string;
+  /** null while it is still going on. */
+  end: string | null;
+  summary?: string;
+  /** What the timeline rail calls the two ends, when the list's usual words do not fit. */
+  events?: { start: string; end: string };
+};
+
+/** Development jobs, newest first. */
+const experience: readonly TimelineEntry[] = [
+  {
+    name: "바비톡",
+    role: "Frontend Developer",
+    start: "2025-09",
+    end: null,
+    summary: "뷰티·의료 정보 플랫폼의 일본·영어권·중화권 서비스를 개발합니다.",
+  },
+  {
+    name: "메가존클라우드",
+    role: "Frontend Developer",
+    start: "2021-01",
+    end: "2025-09",
+    summary:
+      "도메인·호스팅 서비스 호스팅케이알의 Next.js 전환과 B2B SaaS 관리 플랫폼 Megazone PoPs를 개발했습니다.",
+  },
+];
+
+/** Jobs outside development, newest first. */
+const otherExperience: readonly TimelineEntry[] = [
+  {
+    name: "더 포스트",
+    role: "Video Editor",
+    start: "2018-03",
+    end: "2019-12",
+    summary:
+      "4명에서 15명으로 성장한 TVCF 포스트 프로덕션의 창립 멤버입니다. 한 프레임을 다듬던 감각으로 이제 UI/UX의 작은 디테일까지 챙깁니다.",
+  },
+];
+
+/** Newest first. The Education section stays hidden while this is empty. */
+const education: readonly TimelineEntry[] = [
+  {
+    name: "KH정보교육원",
+    role: "웹기반 전문 개발자 양성과정 수료",
+    events: { start: "교육 시작", end: "수료" },
+    start: "2020-04",
+    end: "2020-11",
+    summary: "대학과 영상 일을 하면서 생긴 관심을 직업으로 이어 가기 위해 개발을 본격적으로 배웠습니다.",
+  },
+  {
+    name: "중앙대학교",
+    role: "공연영상창작학부 사진전공 졸업",
+    start: "2012-03",
+    end: "2018-02",
+    summary:
+      "세부 전공은 디지털 미디어입니다. 인터랙티브 미디어를 공부하고 제 작업을 담은 포트폴리오 사이트를 만들면서 프로그래밍에 관심을 갖게 되었습니다.",
+  },
+];
+
 /** Everything editable on the page lives here. */
 export const site = {
   mark: "박서윤 포트폴리오",
@@ -141,13 +206,18 @@ export const site = {
    * from facts.careerStart) above the paragraphs.
    */
   about: {
-    /** `pain` is blurred like the word in the home headline. */
-    heading: { pain: "불편한 건", rest: "제가 먼저 못 견딥니다." },
+    /** `mark` is underlined like the answer in the home headline. */
+    heading: { mark: "불편한 건", rest: "제가 먼저 못 견딥니다." },
     paragraphs: [
       "버튼 하나의 어색함이나 손으로 반복하는 작업도 쉽게 지나치지 못합니다. 더 나은 방법을 먼저 제안하고, 말로 전하기 어려울 때는 직접 만들어 보여 드립니다.",
       "화면은 동작하는 것만으로 충분하지 않다고 생각합니다. 사용하시는 분이 편하다고 느끼고, 함께 일하는 동료가 써 보고 싶다고 말할 때 가장 큰 보람을 느낍니다.",
     ],
   },
+
+  /** Newest first, shown under the introduction on the About page. */
+  experience,
+  otherExperience,
+  education,
 
   /**
    * Menu entries, one page each. Only entries with ready: true are shown, so a
@@ -236,7 +306,7 @@ export const site = {
     careerStart: "2021-01-04" as string | null,
   },
 
-  /** Footer links. A link with a null url is not rendered. */
+  /** Profile links on the About page. A link with a null url is not rendered. */
   links: {
     github: "https://github.com/yeleepark",
     linkedin: "https://www.linkedin.com/in/yeleepark/" as string | null,
@@ -246,7 +316,7 @@ export const site = {
 /** Menu entries that are ready to show. */
 export const navLinks = site.nav.filter((item) => item.ready);
 
-/** Footer links that have a url. */
+/** Profile links that have a url. */
 export const profileLinks = [
   { label: "GitHub", href: site.links.github },
   { label: "LinkedIn", href: site.links.linkedin },
@@ -260,6 +330,16 @@ export const stackLabel = site.facts.stack.join(", ");
 export const sideProjectsByNewest = [...site.sideProjects].sort((a, b) =>
   b.since.localeCompare(a.since),
 );
+
+/** "2021.01 – 2025.09", or "2025.09 – 현재" while it is still going on. */
+export function formatPeriod({ start, end }: TimelineEntry): string {
+  return `${formatSince(start)} – ${end ? formatSince(end) : "현재"}`;
+}
+
+/** The element id of a timeline entry; start months do not repeat. */
+export function entryId({ start }: TimelineEntry): string {
+  return `entry-${start}`;
+}
 
 /** "2026-07" -> "2026.07" */
 export function formatSince(since: string): string {

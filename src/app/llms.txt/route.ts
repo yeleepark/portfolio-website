@@ -1,4 +1,5 @@
 import {
+  formatPeriod,
   locationLabel,
   navLinks,
   profileLinks,
@@ -45,8 +46,24 @@ function llmsText(): string {
     `> ${SITE_DESCRIPTION}`,
     facts.join("\n"),
     "## About",
-    `${site.about.heading.pain} ${site.about.heading.rest}`,
+    `${site.about.heading.mark} ${site.about.heading.rest}`,
     ...site.about.paragraphs,
+    "## Experience",
+    site.experience
+      .map((e) => `- ${e.name}, ${e.role} (${formatPeriod(e)}): ${e.summary}`)
+      .join("\n"),
+    "## Other Experience",
+    site.otherExperience
+      .map((e) => `- ${e.name}, ${e.role} (${formatPeriod(e)}): ${e.summary}`)
+      .join("\n"),
+    "## Education",
+    site.education
+      .map((e) =>
+        [`- ${e.name}, ${e.role} (${formatPeriod(e)})`, e.summary]
+          .filter(Boolean)
+          .join(": "),
+      )
+      .join("\n"),
     "## Side Project",
     ...projects,
     "## Links",
