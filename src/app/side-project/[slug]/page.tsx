@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { DraftMark } from "@/components/DraftMark";
-import { formatPeriod, formatSince, site } from "@/content/site";
+import { Suspense } from "react";
+import { ProjectOverview } from "@/components/ProjectOverview";
+import { ProjectStory, ProjectToc } from "@/components/ProjectStory";
+import { formatSince, site } from "@/content/site";
 
 export function generateStaticParams() {
   return site.sideProjects.map((p) => ({ slug: p.slug }));
@@ -17,50 +19,63 @@ export async function generateMetadata({
 }
 
 /**
- * Detail page. For now it shows what the list leaves out (full summary,
- * numbers, link); the write-up for each project goes here.
+ * Detail page. params is awaited inside Suspense so the back link belongs to
+ * the shell that client navigations show right away.
  */
-export default async function SideProjectDetail({
+export default function SideProjectDetail({
   params,
 }: PageProps<"/side-project/[slug]">) {
-  const { slug } = await params;
-  const project = site.sideProjects.find((p) => p.slug === slug);
-  if (!project) notFound();
-
   return (
-    <main className="flex flex-1 flex-col py-[clamp(24px,5vh,56px)]">
+    <main className="flex flex-1 flex-col pt-[clamp(24px,5vh,56px)]">
       <Link href="/side-project" className="navlink self-start">
         ← Side Project
       </Link>
 
-      <article className="mt-[clamp(28px,6vh,64px)] grid grid-cols-12 gap-x-5 gap-y-6">
-        <header className="col-span-full min-[1001px]:col-[1/10]">
-          <p className="m-0 flex items-center gap-3 font-mono text-xs text-muted">
-            <span className="tabular-nums">{formatPeriod(project)}</span>
-            {project.renewedAt && (
-              <>
-                <span aria-hidden="true">/</span>
-                <span className="tabular-nums">
-                  {formatSince(project.renewedAt)} 리뉴얼
-                </span>
-              </>
-            )}
-            {project.draft && <DraftMark />}
+      <Suspense>
+        <ProjectArticle params={params} />
+      </Suspense>
+    </main>
+  );
+}
+
+/**
+ * What the list leaves out: summary, results, role, link and the write-up.
+ * With a write-up the page scrolls one screen at a time (see data-fullpage in
+ * globals.css) and the first screen holds the table of contents.
+ */
+async function ProjectArticle({
+  params,
+}: Pick<PageProps<"/side-project/[slug]">, "params">) {
+  const { slug } = await params;
+  const project = site.sideProjects.find((p) => p.slug === slug);
+  if (!project) notFound();
+  const { story } = project;
+
+  return (
+    <article
+      data-fullpage={story ? "" : undefined}
+      className="grid grid-cols-12 gap-x-5"
+    >
+      <div
+        id="overview"
+        data-page={story ? "" : undefined}
+        className={`col-span-full grid grid-cols-12 content-center gap-x-8 gap-y-8 py-[clamp(28px,6vh,64px)] ${
+          // The header and back link share the first screen; the margin snaps
+          // back to the very top of the document.
+          story ? "min-h-[calc(100svh-150px)] scroll-mt-[160px]" : ""
+        }`}
+      >
+        <div className="col-span-full min-[1001px]:col-[1/7]">
+          <p className="m-0 font-mono text-xs tabular-nums text-muted">
+            {formatSince(project.since)}
           </p>
           <h1 className="m-0 mt-3 font-display text-[clamp(36px,6.1vw,88px)] font-bold leading-[1.08] tracking-[-0.04em] [word-break:keep-all]">
             {project.name}
           </h1>
-        </header>
-
-        <div className="col-span-full min-[1001px]:col-[1/9]">
-          <p className="m-0 max-w-[60ch] text-[16px] leading-[1.8] [word-break:keep-all]">
+          <p className="mb-0 mt-6 max-w-[60ch] text-[16px] leading-[1.8] [word-break:keep-all]">
             {project.summary}
           </p>
-          {project.metric && (
-            <p className="mb-0 mt-5 font-mono text-[12px] leading-[1.7] text-accent [word-break:keep-all]">
-              {project.metric}
-            </p>
-          )}
+          <ProjectOverview results={project.results} overview={project.overview} />
           <p className="mb-0 mt-5 font-mono text-[11px] text-muted">
             {project.stack.join(", ")}
           </p>
@@ -68,12 +83,20 @@ export default async function SideProjectDetail({
             href={project.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="navlink mt-8"
+            className="navlink mt-6"
           >
-            {project.url.replace(/^https?:\/\//, "")} ↗
+            {project.linkLabel ?? project.url.replace(/^https?:\/\//, "")} ↗
           </a>
         </div>
-      </article>
-    </main>
+
+        {story && (
+          <div className="col-span-full self-center min-[1001px]:col-[8/13]">
+            <ProjectToc story={story} />
+          </div>
+        )}
+      </div>
+
+      {story && <ProjectStory story={story} />}
+    </article>
   );
 }

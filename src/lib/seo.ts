@@ -17,9 +17,12 @@ const { pain, lead, make } = site.headline;
 
 export const SITE_DESCRIPTION = [
   `${site.role} ${site.nameKo}(${site.name})의 포트폴리오.`,
-  `${careerStart ? `${careerStart.slice(0, 4)}년부터 ` : ""}${stackLabel}로 개발합니다.`,
+  careerStart && `${careerStart.slice(0, 4)}년부터 개발하고 있습니다.`,
+  `주요 기술: ${stackLabel}.`,
   `${pain}${lead} ${make}`,
-].join(" ");
+]
+  .filter(Boolean)
+  .join(" ");
 
 /** Open Graph fields every page shares. */
 export const OPEN_GRAPH = {

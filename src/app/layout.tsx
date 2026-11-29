@@ -38,7 +38,9 @@ const themeInit = `try{var t=localStorage.getItem("portfolio-theme");if(t==="lig
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ko" suppressHydrationWarning>
+    // data-scroll-behavior lets Next.js switch the smooth scrolling in
+    // globals.css off while it changes routes.
+    <html lang="ko" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInit }} />
       </head>

@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { formatPeriod, site } from "@/content/site";
+import { formatSince, sideProjectsByNewest } from "@/content/site";
 import { Reveal } from "./Reveal";
 
 /**
- * The Side Project page. Rows stay short on purpose: name, one line, period
- * and stack. The name is the link and stretches over the whole row, so the row
+ * The Side Project page. Rows stay short on purpose: name, one line, start
+ * month and stack. The name is the link and stretches over the whole row, so the row
  * hovers as a unit and opens the detail page.
  */
 export function SideProjects() {
@@ -24,7 +24,7 @@ export function SideProjects() {
       </Reveal>
 
       <ol className="m-0 list-none border-t border-line p-0">
-        {site.sideProjects.map((project, i) => (
+        {sideProjectsByNewest.map((project, i) => (
           <li key={project.slug} className="border-b border-line">
             <Reveal inView delay={0.08 * i}>
               <article className="group relative grid grid-cols-12 items-center gap-x-5 gap-y-3 py-[clamp(24px,4.6vh,44px)]">
@@ -44,8 +44,8 @@ export function SideProjects() {
                   <p className="mb-0 mt-3 text-[15px] leading-[1.7] text-ink [word-break:keep-all]">
                     {project.oneLine}
                   </p>
-                  <p className="mb-0 mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[11px] text-muted">
-                    <span className="tabular-nums">{formatPeriod(project)}</span>
+                  <p className="mb-0 mt-4 flex items-baseline gap-x-4 font-mono text-[11px] text-muted">
+                    <span className="tabular-nums">{formatSince(project.since)}</span>
                     <span aria-hidden="true">/</span>
                     <span>{project.stack.join(", ")}</span>
                   </p>

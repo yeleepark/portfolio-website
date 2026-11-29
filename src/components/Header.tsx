@@ -6,7 +6,7 @@ import { ThemeToggle } from "./ThemeToggle";
 
 export function Header() {
   return (
-    <header className="flex items-center justify-between border-b border-line pb-4 pt-5">
+    <header className="sticky top-0 z-20 flex h-(--header-h) items-center justify-between border-b border-line bg-bg pb-4 pt-5 transition-colors duration-[0.4s]">
       <Link href="/" className="font-mono text-xs text-muted no-underline">
         {site.mark}
       </Link>

@@ -34,8 +34,9 @@ day 1. Until it is set, the placeholder `N년 N개월 N일차 (N년차)` is show
 - Layout: a 12-column grid. At 1001px and wider the facts sit at the bottom
   right, on the same row as the code block. Below that everything stacks and the
   nav collapses into a menu.
-- Pages are full-screen sections with scroll snapping (mandatory above 1000px
-  wide and 640px tall, proximity otherwise).
+- A side project with a write-up has full-screen pages with scroll snapping
+  (mandatory above 1000px wide and 640px tall, proximity otherwise); its first
+  page lists the others.
 
 ## Structure
 

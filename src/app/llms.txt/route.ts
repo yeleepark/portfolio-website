@@ -2,6 +2,7 @@ import {
   locationLabel,
   navLinks,
   profileLinks,
+  sideProjectsByNewest,
   site,
   stackLabel,
 } from "@/content/site";
@@ -18,11 +19,15 @@ function llmsText(): string {
     `- 주요 기술: ${stackLabel}`,
   ].filter(Boolean);
 
-  const projects = site.sideProjects.map((project) =>
+  const projects = sideProjectsByNewest.map((project) =>
     [
       `### [${project.name}](${project.url})`,
       project.summary,
-      project.metric && `- 성과: ${project.metric}`,
+      project.results &&
+        `- 성과: ${project.results.figures
+          .map(({ label, value }) => `${label} ${value}`)
+          .join(", ")} (${project.results.source})`,
+      project.overview?.map(({ label, text }) => `- ${label}: ${text}`).join("\n"),
       `- 사용 기술: ${project.stack.join(", ")}`,
     ]
       .filter(Boolean)
@@ -39,6 +44,9 @@ function llmsText(): string {
     `# ${site.nameKo} (${site.name})`,
     `> ${SITE_DESCRIPTION}`,
     facts.join("\n"),
+    "## About",
+    `${site.about.heading.pain} ${site.about.heading.rest}`,
+    ...site.about.paragraphs,
     "## Side Project",
     ...projects,
     "## Links",
