@@ -225,9 +225,9 @@ export const site = {
    */
   nav: [
     { label: "About", href: "/about", ready: true },
-    { label: "Experience", href: "/experience", ready: false },
-    { label: "Contact", href: "/contact", ready: false },
+    { label: "Experience", href: "/experience", ready: true },
     { label: "Side Project", href: "/side-project", ready: true },
+    { label: "Contact", href: "/contact", ready: true },
   ],
 
   /**
@@ -306,8 +306,12 @@ export const site = {
     careerStart: "2021-01-04" as string | null,
   },
 
-  /** Profile links on the About page. A link with a null url is not rendered. */
+  /**
+   * Profile links on the About and Contact pages. A link with a null url is not
+   * rendered. The email address shows on the Contact page only.
+   */
   links: {
+    email: "dev.yelee@gmail.com" as string | null,
     github: "https://github.com/yeleepark",
     linkedin: "https://www.linkedin.com/in/yeleepark/" as string | null,
   },
@@ -321,6 +325,18 @@ export const profileLinks = [
   { label: "GitHub", href: site.links.github },
   { label: "LinkedIn", href: site.links.linkedin },
 ].filter((l): l is { label: string; href: string } => Boolean(l.href));
+
+/** "https://github.com/me/" -> "github.com/me" */
+const bareAddress = (url: string) =>
+  url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+
+/** The rows of the Contact page: email first when set, then the profile links. */
+export const contactLinks = [
+  ...(site.links.email
+    ? [{ label: "Email", href: `mailto:${site.links.email}`, text: String(site.links.email) }]
+    : []),
+  ...profileLinks.map((link) => ({ ...link, text: bareAddress(link.href) })),
+];
 
 export const locationLabel = `${site.facts.location.city}, ${site.facts.location.country}`;
 

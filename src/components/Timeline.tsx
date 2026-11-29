@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { entryId, formatPeriod, type TimelineEntry } from "@/content/site";
 import { Reveal } from "./Reveal";
@@ -13,6 +14,7 @@ export function Timeline({
   note,
   entries,
   showTenure = false,
+  more,
 }: {
   title: string;
   /** Shown beside the title. */
@@ -20,6 +22,8 @@ export function Timeline({
   entries: readonly TimelineEntry[];
   /** Adds how long each entry lasted, to the right of its period. */
   showTenure?: boolean;
+  /** A link under the list, to the page that says more. */
+  more?: { href: "/experience"; label: string };
 }) {
   if (entries.length === 0) return null;
 
@@ -65,6 +69,14 @@ export function Timeline({
           </li>
         ))}
       </ol>
+
+      {more && (
+        <div className="col-span-full mt-3 min-[1001px]:col-[3/13]">
+          <Link href={more.href} className="navlink">
+            {more.label} →
+          </Link>
+        </div>
+      )}
     </section>
   );
 }

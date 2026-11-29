@@ -107,6 +107,7 @@ export function About() {
         note={<CareerYear />}
         entries={site.experience}
         showTenure
+        more={{ href: "/experience", label: "상세 이력 보기" }}
       />
       <Timeline title="Other Experience" entries={site.otherExperience} showTenure />
       <Timeline title="Education" entries={site.education} />
