@@ -1,5 +1,6 @@
 import type { JobDetail } from "@/content/career";
 import { formatPeriod, type TimelineEntry } from "@/content/site";
+import { FlowDiagram } from "./FlowDiagram";
 import { Reveal } from "./Reveal";
 import { Tenure } from "./Tenure";
 
@@ -27,6 +28,22 @@ export function ExperienceDetail({
         <p className="mb-0 mt-6 max-w-[60ch] text-[16px] leading-[1.8] [word-break:keep-all]">
           {detail.intro}
         </p>
+        {detail.links && (
+          <ul className="m-0 mt-6 flex list-none flex-wrap gap-x-6 gap-y-2 p-0">
+            {detail.links.map((link) => (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="navlink"
+                >
+                  {link.label} <span aria-hidden="true">↗</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
       </header>
 
       {detail.highlights && (
@@ -69,6 +86,7 @@ export function ExperienceDetail({
                       {project.stack.join(", ")}
                     </p>
                   )}
+                  {project.flows && <FlowDiagram flows={project.flows} />}
                 </div>
               </div>
             </Reveal>
