@@ -14,8 +14,8 @@ const MAX_BODY = 300;
 const formatDate = (iso: string) =>
   new Date(iso).toLocaleDateString("ko-KR", { year: "numeric", month: "long", day: "numeric" });
 
-/** The rolling paper: a night sky with one star per note, and the dialogs. */
-export function RollingPaper({ notes, ownerName }: { notes: readonly Note[]; ownerName: string }) {
+/** Letters: a night sky with one star per letter, and the dialogs. */
+export function Letters({ notes, ownerName }: { notes: readonly Note[]; ownerName: string }) {
   const [openId, setOpenId] = useState<string | null>(null);
   const [writing, setWriting] = useState(false);
   const [flat, setFlat] = useState(false);
@@ -32,17 +32,17 @@ export function RollingPaper({ notes, ownerName }: { notes: readonly Note[]; own
         {flat ? null : <StarField notes={notes} onSelect={select} onUnsupported={unsupported} />}
 
         <p className="pointer-events-none absolute left-4 top-4 m-0 font-mono text-[11px] text-[#c9c4b6]">
-          {notes.length === 0 ? "아직 별이 없어요" : `별 ${notes.length}개`}
+          {notes.length === 0 ? "아직 편지가 없어요" : `편지 ${notes.length}통`}
         </p>
         <p className="pointer-events-none absolute bottom-4 left-4 m-0 hidden font-mono text-[11px] text-[#c9c4b6]/80 min-[701px]:block">
-          {notes.length === 0 ? "첫 번째 별이 되어 주세요" : "별을 눌러 읽어 보세요"}
+          {notes.length === 0 ? "첫 번째 편지를 남겨 주세요" : "별을 눌러 편지를 읽어 보세요"}
         </p>
         <button
           type="button"
           onClick={() => setWriting(true)}
           className="absolute bottom-4 right-4 cursor-pointer border border-[#f6e7b8] bg-[#f6e7b8] px-4 py-2 font-mono text-xs text-[#1b1b19] transition-colors hover:bg-transparent hover:text-[#f6e7b8]"
         >
-          별 띄우기 ✦
+          편지 남기기 ✦
         </button>
         {toast && (
           <p
@@ -56,7 +56,7 @@ export function RollingPaper({ notes, ownerName }: { notes: readonly Note[]; own
 
       {/* The way in for keyboards and screen readers; also the fallback without WebGL. */}
       <ul
-        aria-label="남겨진 별 목록"
+        aria-label="남겨진 편지 목록"
         className={
           flat
             ? "m-0 mt-6 grid list-none grid-cols-1 gap-3 p-0 min-[701px]:grid-cols-2"
@@ -145,7 +145,7 @@ function ReadDialog({
   return (
     <dialog
       {...dialog}
-      aria-label="남겨진 글"
+      aria-label="남겨진 편지"
       className="m-auto max-h-[92svh] w-[min(92vw,440px)] overflow-visible border-0 bg-transparent p-0 text-[#232321] backdrop:bg-black/70 backdrop:backdrop-blur-sm"
     >
       {n && (
@@ -261,7 +261,7 @@ function WriteDialog({
   return (
     <dialog
       {...dialog}
-      aria-label="별 띄우기"
+      aria-label="편지 남기기"
       className="m-auto max-h-[92svh] w-[min(92vw,460px)] overflow-visible border-0 bg-transparent p-0 text-[#232321] backdrop:bg-black/70 backdrop:backdrop-blur-sm"
     >
       <form
@@ -270,17 +270,17 @@ function WriteDialog({
         className="paper max-h-[90svh] overflow-y-auto bg-[#f6f0e0] p-5 shadow-[0_24px_60px_rgb(0_0_0/0.5)]"
       >
         <h2 className="m-0 font-display text-lg font-bold tracking-[-0.01em]">
-          {ownerName}에게 별 하나
+          {ownerName}에게 편지 한 통
         </h2>
         <p className="mb-4 mt-1 font-mono text-[11px] text-[#686458]">
           이름은 남지 않아요. 닉네임은 비워도 괜찮아요.
         </p>
 
-        <label className="mb-1 block font-mono text-[11px] text-[#686458]" htmlFor="rp-body">
-          하고 싶은 말
+        <label className="mb-1 block font-mono text-[11px] text-[#686458]" htmlFor="letter-body">
+          편지 내용
         </label>
         <textarea
-          id="rp-body"
+          id="letter-body"
           name="body"
           required
           maxLength={MAX_BODY}
@@ -292,10 +292,10 @@ function WriteDialog({
           {count} / {MAX_BODY}
         </p>
 
-        <label className="mb-1 block font-mono text-[11px] text-[#686458]" htmlFor="rp-name">
+        <label className="mb-1 block font-mono text-[11px] text-[#686458]" htmlFor="letter-name">
           닉네임 (선택)
         </label>
-        <input id="rp-name" name="nickname" maxLength={12} placeholder="익명" className={field} />
+        <input id="letter-name" name="nickname" maxLength={12} placeholder="익명" className={field} />
 
         {/* Hidden from people; bots fill it in. */}
         <div aria-hidden="true" className="absolute -left-[9999px]">
@@ -303,12 +303,12 @@ function WriteDialog({
         </div>
 
         <div className="mt-4">
-          <label className="mb-1 block font-mono text-[11px] text-[#686458]" htmlFor="rp-photo">
+          <label className="mb-1 block font-mono text-[11px] text-[#686458]" htmlFor="letter-photo">
             사진 (선택)
           </label>
           <input
             ref={fileRef}
-            id="rp-photo"
+            id="letter-photo"
             name="photo"
             type="file"
             accept="image/jpeg,image/png,image/webp"
@@ -346,7 +346,7 @@ function WriteDialog({
             disabled={pending}
             className="cursor-pointer border border-[#232321] bg-[#232321] px-4 py-2 text-[#f6f0e0] transition-colors hover:bg-transparent hover:text-[#232321] disabled:cursor-wait disabled:opacity-50"
           >
-            {pending ? "띄우는 중…" : "별 띄우기 ✦"}
+            {pending ? "보내는 중…" : "편지 남기기 ✦"}
           </button>
         </div>
       </form>

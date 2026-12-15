@@ -2,10 +2,10 @@ import "server-only";
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
 
-const COOKIE = "rp-admin";
+const COOKIE = "letters-admin";
 
 /** The secret the owner signs in with. Unset means nobody can. */
-const secret = process.env.ROLLING_PAPER_ADMIN_TOKEN;
+const secret = process.env.LETTERS_ADMIN_TOKEN;
 
 const sign = (value: string) =>
   createHmac("sha256", secret ?? "").update(value).digest("hex");
@@ -23,22 +23,22 @@ export function tokenMatches(attempt: string) {
 
 /** Browser cookie: a keyed hash of the token, never the token itself. */
 export async function signIn() {
-  (await cookies()).set(COOKIE, sign("rp-admin-session"), {
+  (await cookies()).set(COOKIE, sign("letters-admin-session"), {
     httpOnly: true,
     sameSite: "strict",
     secure: process.env.NODE_ENV === "production",
-    path: "/rolling-paper",
+    path: "/letters",
     maxAge: 60 * 60 * 24 * 7,
   });
 }
 
 export async function signOut() {
-  (await cookies()).delete({ name: COOKIE, path: "/rolling-paper" });
+  (await cookies()).delete({ name: COOKIE, path: "/letters" });
 }
 
 /** Called at the top of every admin action: the page is not a guard. */
 export async function isAdmin() {
   if (!secret) return false;
   const value = (await cookies()).get(COOKIE)?.value;
-  return Boolean(value) && same(value!, sign("rp-admin-session"));
+  return Boolean(value) && same(value!, sign("letters-admin-session"));
 }

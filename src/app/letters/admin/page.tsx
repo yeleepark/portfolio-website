@@ -6,14 +6,14 @@ import { getNotes } from "@/lib/notes";
 import { adminSignOut, deleteNote } from "@/lib/notes-actions";
 
 export const metadata: Metadata = {
-  title: "Rolling Paper 관리",
+  title: "Letters 관리",
   robots: { index: false, follow: false },
 };
 
 export default function AdminPage() {
   return (
     <main className="flex-1 py-[clamp(28px,5vh,56px)]">
-      <h1 className="m-0 mb-6 font-mono text-xs font-normal text-muted">Rolling Paper 관리</h1>
+      <h1 className="m-0 mb-6 font-mono text-xs font-normal text-muted">Letters 관리</h1>
       <Suspense fallback={null}>
         <Panel />
       </Suspense>
@@ -32,7 +32,7 @@ async function Panel() {
           로그아웃
         </button>
       </form>
-      {notes.length === 0 && <p className="text-sm text-muted">남겨진 글이 없어요.</p>}
+      {notes.length === 0 && <p className="text-sm text-muted">남겨진 편지가 없어요.</p>}
       <ul className="m-0 list-none border-t border-line p-0">
         {notes.map((n) => (
           <li key={n.id} className="flex items-start justify-between gap-4 border-b border-line py-4">

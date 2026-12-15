@@ -11,8 +11,8 @@ export type Note = {
   createdAt: string;
 };
 
-export const NOTES_TAG = "rolling-paper";
-export const BUCKET = "rolling-paper";
+export const NOTES_TAG = "letters";
+export const BUCKET = "letters";
 /** Stars drawn at once; older ones stay stored but leave the sky. */
 const SKY_LIMIT = 150;
 
@@ -75,7 +75,7 @@ export async function getNotes(): Promise<Note[]> {
   if (!hasStore) return [];
 
   const { data, error } = await db()
-    .from("rolling_paper_notes")
+    .from("letters")
     .select("id, body, nickname, photo_path, created_at")
     .order("created_at", { ascending: false })
     .limit(SKY_LIMIT);

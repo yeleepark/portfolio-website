@@ -1,34 +1,34 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { RollingPaper } from "@/components/RollingPaper";
+import { Letters } from "@/components/Letters";
 import { Reveal } from "@/components/Reveal";
 import { site } from "@/content/site";
 import { getNotes } from "@/lib/notes";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Rolling Paper",
-  description: `${site.nameKo}에게 익명으로 한마디를 남기는 롤링페이퍼. 글이 하나 늘 때마다 밤하늘에 별이 하나씩 떠요.`,
-  ...pageMetadata("/rolling-paper"),
+  title: "Letters",
+  description: `${site.nameKo}에게 익명으로 편지를 남길 수 있어요. 편지가 한 통 늘 때마다 밤하늘에 별이 하나씩 떠요.`,
+  ...pageMetadata("/letters"),
 };
 
-export default function RollingPaperPage() {
+export default function LettersPage() {
   return (
     <main
-      aria-labelledby="rp-title"
+      aria-labelledby="letters-title"
       className="flex flex-1 flex-col py-[clamp(28px,5vh,56px)]"
     >
       <Reveal className="mb-[clamp(16px,3vh,28px)]">
-        <h1 id="rp-title" className="m-0 font-mono text-xs font-normal text-muted">
-          Rolling Paper
+        <h1 id="letters-title" className="m-0 font-mono text-xs font-normal text-muted">
+          Letters
         </h1>
         <p className="mb-0 mt-3 max-w-[34ch] font-display text-[clamp(22px,3.2vw,40px)] font-bold leading-[1.25] tracking-[-0.02em]">
-          별 하나에 한마디씩, <br />
+          별 하나에 편지 한 통, <br />
           {site.nameKo}의 밤하늘
         </p>
         <p className="mb-0 mt-3 max-w-[52ch] text-sm text-muted">
-          익명으로 남길 수 있어요. 글이 하나 늘 때마다 별이 하나 떠올라요. 별을 눌러 다른
-          사람이 남긴 말을 읽어 보세요. 사진도 함께 남길 수 있어요.
+          저에게 익명으로 편지를 남길 수 있어요. 편지가 한 통 늘 때마다 별이 하나 떠올라요.
+          별을 눌러 다른 사람이 남긴 편지를 읽어 보세요. 사진도 함께 보낼 수 있어요.
         </p>
       </Reveal>
 
@@ -43,5 +43,5 @@ export default function RollingPaperPage() {
 
 async function Sky() {
   const notes = await getNotes();
-  return <RollingPaper notes={notes} ownerName={site.nameKo} />;
+  return <Letters notes={notes} ownerName={site.nameKo} />;
 }

@@ -40,13 +40,13 @@ function sniffImage(bytes: Uint8Array): { ext: string; mime: string } | null {
 async function writerHash() {
   const h = await headers();
   const ip = h.get("x-forwarded-for")?.split(",")[0].trim() || "unknown";
-  const salt = process.env.ROLLING_PAPER_ADMIN_TOKEN ?? "rolling-paper";
+  const salt = process.env.LETTERS_ADMIN_TOKEN ?? "letters";
   return createHash("sha256").update(`${salt}:${ip}`).digest("hex").slice(0, 32);
 }
 
 export async function createNote(_prev: WriteState, form: FormData): Promise<WriteState> {
   // A bot fills every field; a person never sees this one.
-  if (String(form.get("website") ?? "")) return { ok: true, message: "별이 떠올랐어요." };
+  if (String(form.get("website") ?? "")) return { ok: true, message: "편지가 별이 되어 떠올랐어요." };
 
   if (!hasStore && !useMemoryStore)
     return { ok: false, message: "아직 준비 중이에요. 조금만 기다려 주세요." };
@@ -57,11 +57,11 @@ export async function createNote(_prev: WriteState, form: FormData): Promise<Wri
   const nickname =
     String(form.get("nickname") ?? "").replace(/\s+/g, " ").trim().slice(0, MAX_NAME) || "익명";
 
-  if (!body) return { ok: false, message: "남기고 싶은 말을 적어 주세요." };
+  if (!body) return { ok: false, message: "편지 내용을 적어 주세요." };
   if (body.length > MAX_BODY)
     return { ok: false, message: `${MAX_BODY}자까지 쓸 수 있어요.` };
   if ((body.match(/https?:\/\/|www\./gi) ?? []).length > 0)
-    return { ok: false, message: "링크는 남길 수 없어요." };
+    return { ok: false, message: "편지에는 링크를 넣을 수 없어요." };
 
   const ipHash = await writerHash();
 
@@ -97,7 +97,7 @@ export async function createNote(_prev: WriteState, form: FormData): Promise<Wri
   } else {
     const supabase = db();
     const { count } = await supabase
-      .from("rolling_paper_notes")
+      .from("letters")
       .select("id", { count: "exact", head: true })
       .eq("ip_hash", ipHash)
       .gt("created_at", since);
@@ -114,7 +114,7 @@ export async function createNote(_prev: WriteState, form: FormData): Promise<Wri
     }
 
     const { error } = await supabase
-      .from("rolling_paper_notes")
+      .from("letters")
       .insert({ id, body, nickname, photo_path: photoPath, ip_hash: ipHash });
     if (error) {
       if (photoPath) await supabase.storage.from(BUCKET).remove([photoPath]);
@@ -123,7 +123,7 @@ export async function createNote(_prev: WriteState, form: FormData): Promise<Wri
   }
 
   updateTag(NOTES_TAG);
-  return { ok: true, message: "별이 떠올랐어요.", id };
+  return { ok: true, message: "편지가 별이 되어 떠올랐어요.", id };
 }
 
 /** Owner only. Removes the note and its photo. */
@@ -138,11 +138,11 @@ export async function deleteNote(form: FormData) {
   } else if (hasStore) {
     const supabase = db();
     const { data } = await supabase
-      .from("rolling_paper_notes")
+      .from("letters")
       .select("photo_path")
       .eq("id", id)
       .maybeSingle();
-    await supabase.from("rolling_paper_notes").delete().eq("id", id);
+    await supabase.from("letters").delete().eq("id", id);
     if (data?.photo_path) await supabase.storage.from(BUCKET).remove([data.photo_path]);
   }
   updateTag(NOTES_TAG);
@@ -151,10 +151,10 @@ export async function deleteNote(form: FormData) {
 export async function adminSignIn(_prev: { error: string }, form: FormData) {
   if (!tokenMatches(String(form.get("token") ?? ""))) return { error: "토큰이 맞지 않아요." };
   await signIn();
-  redirect("/rolling-paper/admin");
+  redirect("/letters/admin");
 }
 
 export async function adminSignOut() {
   await signOut();
-  redirect("/rolling-paper/admin");
+  redirect("/letters/admin");
 }

@@ -351,7 +351,7 @@
   color: var(--muted);
 }
 
-/* Rolling paper: the night sky is dark in both themes, and notes are paper. */
+/* Letters: the night sky is dark in both themes, and notes are paper. */
 .sky {
   background:
     radial-gradient(120% 90% at 50% 110%, #2a3550 0%, transparent 60%),
