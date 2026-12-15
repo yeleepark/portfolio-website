@@ -235,6 +235,7 @@ export const site = {
     { label: "About", href: "/about", ready: true },
     { label: "Experience", href: "/experience", ready: true },
     { label: "Side Project", href: "/side-project", ready: true },
+    { label: "Rolling Paper", href: "/rolling-paper", ready: true },
     { label: "Contact", href: "/contact", ready: true },
   ],
 
