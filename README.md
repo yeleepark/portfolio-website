@@ -74,8 +74,9 @@ Import the repository in Vercel; no configuration is needed.
 
 ## Letters (`/letters`)
 
-Anonymous letters to me, drawn as a three.js night sky: one 3D star per letter, so
-more letters means more stars. Click a star to read it; a letter can carry one photo.
+Anonymous letters to me, drawn as a three.js sky that follows the theme: one 3D star
+per letter on the dark theme, one paper plane on the light one. Click one to read it;
+a letter can carry one photo.
 Photos are shrunk in the browser first, which also drops the location data in them.
 
 Setup (the page is empty in production until this is done):

@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { useActionState, useCallback, useEffect, useRef, useState } from "react";
 import type { Note } from "@/lib/notes";
 import { createNote, type WriteState } from "@/lib/notes-actions";
+import { useSkyMode } from "@/lib/useSkyMode";
 
 // three.js is large and only the browser can draw it: load it on its own.
 const StarField = dynamic(() => import("./StarField").then((m) => m.StarField), {
@@ -14,12 +15,13 @@ const MAX_BODY = 300;
 const formatDate = (iso: string) =>
   new Date(iso).toLocaleDateString("ko-KR", { year: "numeric", month: "long", day: "numeric" });
 
-/** Letters: a night sky with one star per letter, and the dialogs. */
+/** Letters: a sky with one star (or paper plane) per letter, and the dialogs. */
 export function Letters({ notes, ownerName }: { notes: readonly Note[]; ownerName: string }) {
   const [openId, setOpenId] = useState<string | null>(null);
   const [writing, setWriting] = useState(false);
   const [flat, setFlat] = useState(false);
   const [toast, setToast] = useState("");
+  const mode = useSkyMode();
 
   const index = notes.findIndex((n) => n.id === openId);
   const note = index >= 0 ? notes[index] : null;
@@ -29,25 +31,25 @@ export function Letters({ notes, ownerName }: { notes: readonly Note[]; ownerNam
   return (
     <>
       <div className="relative h-[min(74svh,700px)] min-h-[420px] overflow-hidden rounded-sm border border-line sky">
-        {flat ? null : <StarField notes={notes} onSelect={select} onUnsupported={unsupported} />}
+        {flat ? null : <StarField mode={mode} notes={notes} onSelect={select} onUnsupported={unsupported} />}
 
-        <p className="pointer-events-none absolute left-4 top-4 m-0 font-mono text-[11px] text-[#c9c4b6]">
+        <p className="pointer-events-none absolute left-4 top-4 m-0 font-mono text-[11px] text-muted">
           {notes.length === 0 ? "아직 편지가 없어요" : `편지 ${notes.length}통`}
         </p>
-        <p className="pointer-events-none absolute bottom-4 left-4 m-0 hidden font-mono text-[11px] text-[#c9c4b6]/80 min-[701px]:block">
-          {notes.length === 0 ? "첫 번째 편지를 남겨 주세요" : "별을 눌러 편지를 읽어 보세요"}
+        <p className="pointer-events-none absolute bottom-4 left-4 m-0 hidden font-mono text-[11px] text-muted min-[701px]:block">
+          {notes.length === 0 ? "첫 번째 편지를 남겨 주세요" : "눌러서 편지를 읽어 보세요"}
         </p>
         <button
           type="button"
           onClick={() => setWriting(true)}
-          className="absolute bottom-4 right-4 cursor-pointer border border-[#f6e7b8] bg-[#f6e7b8] px-4 py-2 font-mono text-xs text-[#1b1b19] transition-colors hover:bg-transparent hover:text-[#f6e7b8]"
+          className="absolute bottom-4 right-4 cursor-pointer border border-ink bg-ink px-4 py-2 font-mono text-xs text-bg transition-colors hover:bg-transparent hover:text-ink"
         >
           편지 남기기 ✦
         </button>
         {toast && (
           <p
             role="status"
-            className="absolute left-1/2 top-4 m-0 -translate-x-1/2 bg-[#f6e7b8] px-3 py-1.5 font-mono text-[11px] text-[#1b1b19]"
+            className="absolute left-1/2 top-4 m-0 -translate-x-1/2 bg-ink px-3 py-1.5 font-mono text-[11px] text-bg"
           >
             {toast}
           </p>

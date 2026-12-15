@@ -46,7 +46,7 @@ async function writerHash() {
 
 export async function createNote(_prev: WriteState, form: FormData): Promise<WriteState> {
   // A bot fills every field; a person never sees this one.
-  if (String(form.get("website") ?? "")) return { ok: true, message: "편지가 별이 되어 떠올랐어요." };
+  if (String(form.get("website") ?? "")) return { ok: true, message: "편지가 하늘로 떠올랐어요." };
 
   if (!hasStore && !useMemoryStore)
     return { ok: false, message: "아직 준비 중이에요. 조금만 기다려 주세요." };
@@ -123,7 +123,7 @@ export async function createNote(_prev: WriteState, form: FormData): Promise<Wri
   }
 
   updateTag(NOTES_TAG);
-  return { ok: true, message: "편지가 별이 되어 떠올랐어요.", id };
+  return { ok: true, message: "편지가 하늘로 떠올랐어요.", id };
 }
 
 /** Owner only. Removes the note and its photo. */

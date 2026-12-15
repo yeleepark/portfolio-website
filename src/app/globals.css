@@ -351,12 +351,10 @@
   color: var(--muted);
 }
 
-/* Letters: the night sky is dark in both themes, and notes are paper. */
+/* Letters: the sky is the page's own background, so it follows the theme. */
 .sky {
-  background:
-    radial-gradient(120% 90% at 50% 110%, #2a3550 0%, transparent 60%),
-    radial-gradient(80% 60% at 15% 0%, #2b2438 0%, transparent 70%),
-    #0d0f17;
+  background: var(--bg);
+  transition: background-color 0.4s;
 }
 .paper {
   transform: rotate(-0.6deg);

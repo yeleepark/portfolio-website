@@ -8,7 +8,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Letters",
-  description: `${site.nameKo}에게 익명으로 편지를 남길 수 있어요. 편지가 한 통 늘 때마다 밤하늘에 별이 하나씩 떠요.`,
+  description: `${site.nameKo}에게 익명으로 편지를 남길 수 있어요. 편지가 한 통 늘 때마다 하늘에 별(낮에는 종이비행기)이 하나씩 떠요.`,
   ...pageMetadata("/letters"),
 };
 
@@ -23,12 +23,12 @@ export default function LettersPage() {
           Letters
         </h1>
         <p className="mb-0 mt-3 max-w-[34ch] font-display text-[clamp(22px,3.2vw,40px)] font-bold leading-[1.25] tracking-[-0.02em]">
-          별 하나에 편지 한 통, <br />
-          {site.nameKo}의 밤하늘
+          편지 한 통에 하나씩, <br />
+          {site.nameKo}의 하늘
         </p>
         <p className="mb-0 mt-3 max-w-[52ch] text-sm text-muted">
-          저에게 익명으로 편지를 남길 수 있어요. 편지가 한 통 늘 때마다 별이 하나 떠올라요.
-          별을 눌러 다른 사람이 남긴 편지를 읽어 보세요. 사진도 함께 보낼 수 있어요.
+          저에게 익명으로 편지를 남길 수 있어요. 편지가 한 통 늘 때마다 하늘에 별(낮에는 종이비행기)이 하나 떠올라요.
+          눌러서 다른 사람이 남긴 편지를 읽어 보세요. 사진도 함께 보낼 수 있어요.
         </p>
       </Reveal>
 
