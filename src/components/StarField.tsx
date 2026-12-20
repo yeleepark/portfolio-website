@@ -479,5 +479,5 @@ export function StarField({
     // Rebuilt when the theme changes; notes arrive through `sync`.
   }, [mode]);
 
-  return <div ref={host} className="absolute inset-0" aria-hidden="true" />;
+  return <div ref={host} className="sky-fade absolute inset-0" aria-hidden="true" />;
 }

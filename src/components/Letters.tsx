@@ -30,7 +30,7 @@ export function Letters({ notes, ownerName }: { notes: readonly Note[]; ownerNam
 
   return (
     <>
-      <div className="relative h-[min(74svh,700px)] min-h-[420px] overflow-hidden rounded-sm border border-line sky">
+      <div className="relative h-[min(74svh,700px)] min-h-[420px] overflow-hidden sky">
         {flat ? null : <StarField mode={mode} notes={notes} onSelect={select} onUnsupported={unsupported} />}
 
         <p className="pointer-events-none absolute left-4 top-4 m-0 font-mono text-[11px] text-muted">

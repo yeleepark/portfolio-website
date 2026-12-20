@@ -33,7 +33,7 @@ export default function LettersPage() {
       </Reveal>
 
       <Reveal delay={0.1}>
-        <Suspense fallback={<div className="sky h-[min(74svh,700px)] min-h-[420px] rounded-sm" />}>
+        <Suspense fallback={<div className="sky h-[min(74svh,700px)] min-h-[420px]" />}>
           <Sky />
         </Suspense>
       </Reveal>

@@ -356,6 +356,15 @@
   background: var(--bg);
   transition: background-color 0.4s;
 }
+/* No visible edge: stars and planes fade out into the page at every side. */
+.sky-fade {
+  --fade-x: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
+  --fade-y: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+  -webkit-mask-image: var(--fade-x), var(--fade-y);
+  -webkit-mask-composite: source-in;
+  mask-image: var(--fade-x), var(--fade-y);
+  mask-composite: intersect;
+}
 .paper {
   transform: rotate(-0.6deg);
 }
