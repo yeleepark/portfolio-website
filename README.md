@@ -71,3 +71,22 @@ Import the repository in Vercel; no configuration is needed.
   only, not in development or Vercel previews. Set `NEXT_PUBLIC_GA_ID` to use an
   ID anywhere, or leave it empty to turn GA off (locally in `.env.local`; on
   Vercel under Settings → Environment Variables).
+
+## Letters (`/letters`)
+
+Anonymous letters to me, drawn as a three.js sky that follows the theme: one 3D star
+per letter on the dark theme, one paper plane on the light one. Click one to read it;
+a letter can carry one photo.
+Photos are shrunk in the browser first, which also drops the location data in them.
+
+Setup (the page is empty in production until this is done):
+
+1. Create a Supabase project and run [`supabase/letters.sql`](supabase/letters.sql)
+   in its SQL editor (table, row level security and the photo bucket).
+2. Set `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` and `LETTERS_ADMIN_TOKEN`
+   (see `.env.example`) in Vercel. They are server only.
+3. Notes go live at once. To delete one, sign in with the token at
+   `/letters/admin`. Writers are limited to 3 notes per 10 minutes, links
+   are refused, and a hidden field catches simple bots.
+
+`next dev` without Supabase keeps notes in memory so the page can be tried locally.
